@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: rento-auth-service
+  datasource:
+    url: ${RENTO_DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/rento}
+    username: ${RENTO_AUTH_DB_USERNAME:rento_auth}
+    password: ${RENTO_AUTH_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: auth
+  flyway:
+    enabled: false
+    default-schema: auth
+    schemas: auth
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: ${RENTO_AUTH_PORT:8083}
+
+rento:
+  auth:
+    issuer: ${RENTO_AUTH_ISSUER:http://127.0.0.1:8083}
+    audience: ${RENTO_AUTH_AUDIENCE:rento-api}
+    dealer-url: ${RENTO_DEALER_SERVICE_URL:http://127.0.0.1:8080}
